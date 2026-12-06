@@ -223,6 +223,14 @@ body:has(.measurement-choice:not([hidden])) .page{min-height:0}
 .listen[aria-expanded="true"] .listen-close{display:block}
 .listen-menu{--option-width:51px;--option-gap:3px}
 .listen-options{display:flex;width:max-content;gap:var(--option-gap);align-items:flex-start}
+@media(prefers-reduced-motion:no-preference){
+  .listen-menu:not([hidden]) .listen-options{animation:listen-menu-slide-in 190ms cubic-bezier(.2,.75,.3,1)}
+}
+@keyframes listen-menu-slide-in{
+  from{opacity:0;translate:12px 0}
+  to{opacity:1;translate:0 0}
+}
+
 .listen-option{
   display:grid;justify-items:center;align-content:start;gap:3px;width:var(--option-width);
   color:var(--accent);text-decoration:none;white-space:nowrap;font:11px/1.2 Arial,sans-serif;letter-spacing:-.012em;
