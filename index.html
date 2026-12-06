@@ -215,6 +215,32 @@ body:has(.measurement-choice:not([hidden])) .page{min-height:0}
 @media(max-width:600px){
   .measurement-choice{flex-wrap:wrap;padding-block-start:8px}
 }
+
+.listen-group{grid-column:2;display:flex;align-items:flex-start;justify-content:center;gap:10px}
+.listen-group .listen{flex:none;border:0;padding:0}
+.listen-group .listen-menu{order:-1;margin-block-start:2px}
+.listen .listen-close,.listen[aria-expanded="true"] .listen-play{display:none}
+.listen[aria-expanded="true"] .listen-close{display:block}
+.listen-menu{--option-width:51px;--option-gap:3px}
+.listen-options{display:flex;width:max-content;gap:var(--option-gap);align-items:flex-start}
+.listen-option{
+  display:grid;justify-items:center;align-content:start;gap:3px;width:var(--option-width);
+  color:var(--accent);text-decoration:none;white-space:nowrap;font:11px/1.2 Arial,sans-serif;letter-spacing:-.012em;
+}
+.listen-group .listen-option{color:var(--listen-color)}
+.listen-icon{
+  display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);
+  border-radius:50%;background:var(--paper);
+}
+.listen-icon svg{display:block;width:21px;height:21px}
+.listen-option:hover .listen-icon,.listen-option:focus-visible .listen-icon{border-color:currentColor}
+.menu-music-toggle .music-sign::after{content:"+"}
+.menu-music-toggle[aria-expanded="true"] .music-sign::after{content:"−"}
+.music-sign{font-size:.34em;line-height:1;margin-block-start:.13em;min-width:.62em}
+.menu-entry--music .listen-menu{
+  order:-1;flex:0 0 calc((3 * var(--option-width) + 2 * var(--option-gap)) / var(--menu-scale));
+}
+.menu-entry--music .listen-options{transform:translateY(8px) scaleX(calc(1 / var(--menu-scale)));transform-origin:left center}
 </style>
 </head>
 <body>
@@ -237,7 +263,7 @@ body:has(.measurement-choice:not([hidden])) .page{min-height:0}
       <div class="carousel-viewport">
       <div class="shelf-stage" aria-label="מדף תקליטים">
           <!-- To add a release, duplicate a record with a unique data-release, a title, cover and data-listen-url. The arrows and swipe activate automatically. -->
-          <figure class="record" data-current="true" data-release="shanim" data-listen-url="https://promee.lnk.to/Shanimmebuzbazot" data-title="שנים מבוזבזות">
+          <figure class="record" data-current="true" data-release="shanim" data-spotify-url="https://accounts.spotify.com/authorize?response_type=code&amp;client_id=5a14783d79444ee9babd9176b256979e&amp;scope=user-follow-modify+user-library-modify+playlist-modify-public+playlist-modify-private+user-read-email+user-read-private+user-read-recently-played&amp;redirect_uri=https%3A%2F%2Flnk.to%2F~%2Fprerelease%2Fspotify&amp;state=bFVybD1wcm9tZWUubG5rLnRvJTJGc2hhbmltbWVidXpiYXpvdCZzSWQ9ZjBlYjk2NTUtYjFkZS00OWE2LWI4OGQtN2ZlNGFlMTFhYTU1JnRJZD01N2ExNjdlYy1lMDI3LTQwYTQtYjNlYS1jMmYzZTA5NDBlMGYmdT1odHRwcyUzQSUyRiUyRnByb21lZS5sbmsudG8lMkZTaGFuaW1tZWJ1emJhem90JnZ0PWY0ZGRhN2YyM2Y1NGQ4MzE1ZDcxZjE3MjcwYjUxMTI0JnZ1PTZiMGM2Y2ExMGUzYzM2LjA2ODE2NDAxJnJmPWRpcmVjdA==" data-listen-url="https://promee.lnk.to/Shanimmebuzbazot" data-title="שנים מבוזבזות">
             <div class="sleeve"><img class="record-art" src="./assets/ec5a479edceea91a.webp" alt="עטיפת ״שנים מבוזבזות״" draggable="false" fetchpriority="high"></div>
             <button type="button" class="record-select" aria-label="הצגת ״שנים מבוזבזות״" hidden></button>
           </figure>
@@ -248,9 +274,13 @@ body:has(.measurement-choice:not([hidden])) .page{min-height:0}
         <button type="button" class="shelf-arrow" hidden data-step="1" aria-label="העטיפה הבאה">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
         </button>
-        <a class="listen" data-listen href="https://promee.lnk.to/Shanimmebuzbazot" target="_blank" rel="noopener noreferrer" aria-label="להאזנה ולפרי־סייב">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4.8 20 12 8 19.2Z"/></svg>
-        </a>
+        <div class="listen-group">
+          <button class="listen" type="button" aria-expanded="false" aria-controls="single-listen-menu" aria-label="תפריט האזנה ופרי־סייב">
+            <svg class="listen-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4.8 20 12 8 19.2Z"/></svg>
+            <svg class="listen-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+          <div class="listen-menu" id="single-listen-menu" hidden></div>
+        </div>
         <button type="button" class="shelf-arrow" hidden data-step="-1" aria-label="העטיפה הקודמת">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
         </button>
@@ -261,7 +291,8 @@ body:has(.measurement-choice:not([hidden])) .page{min-height:0}
       <nav class="directory-nav" aria-label="כל השאר">
         <div class="menu-entry menu-entry--music">
           <span class="menu-dotfield" aria-hidden="true"></span>
-          <a class="menu-row" data-listen href="https://promee.lnk.to/Shanimmebuzbazot" target="_blank" rel="noopener noreferrer">מוזיקה<svg class="menu-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5 12.5 3.5m-5.5 0h5.5V9"/></svg></a>
+          <button class="menu-row menu-music-toggle" type="button" aria-expanded="false" aria-controls="directory-listen-menu">מוזיקה<span class="music-sign" aria-hidden="true"></span></button>
+          <div class="listen-menu" id="directory-listen-menu" hidden></div>
         </div>
         <div class="menu-entry menu-entry--whatsapp">
           <span class="menu-dotfield" aria-hidden="true"></span>
@@ -308,6 +339,22 @@ body:has(.measurement-choice:not([hidden])) .page{min-height:0}
   <p><span class="panel-text">אין הופעות בזמן בקרוב... <bdi dir="ltr">:(</bdi></span><br><span class="panel-text">רוצה לדעת על הופעות לפני כולם? <a data-link="whatsapp">לחץ כאן</a></span></p>
   <p><span class="panel-text">לבוקינג <a data-campaign-action="booking_click" href="https://forms.gle/THUkHsYeczJX8F229" target="_blank" rel="noopener noreferrer">לחץ כאן</a></span></p>
 </dialog>
+<template id="listen-options-template">
+  <div class="listen-options" dir="ltr" lang="en">
+    <a class="listen-option" data-listen="spotify" target="_blank" rel="noopener noreferrer">
+      <span class="listen-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M6 9.3c4.4-1.2 8.4-.8 12.1 1.2M7 12.4c3.6-1 7.2-.5 10.1 1M8.1 15.3c2.8-.6 5.3-.4 7.8.9" stroke="var(--paper)" stroke-width="1.45" stroke-linecap="round" fill="none"/></svg></span>
+      <span>Spotify</span>
+    </a>
+    <a class="listen-option" data-listen="apple" target="_blank" rel="noopener noreferrer">
+      <span class="listen-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5.4"/><path fill="var(--paper)" d="M16.9 5.3v10.5c0 1.37-1.12 2.25-2.49 2.25-.97 0-1.58-.57-1.58-1.36 0-1.07 1.01-1.86 2.46-2.07l.46-.07v-6.2l-6.22 1.24v7.45c0 1.37-1.08 2.3-2.46 2.3-.98 0-1.61-.58-1.61-1.38 0-1.09 1-1.86 2.42-2.06l.51-.08V7z"/></svg></span>
+      <span>Apple Music</span>
+    </a>
+    <a class="listen-option" data-listen="more" target="_blank" rel="noopener noreferrer">
+      <span class="listen-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span>
+      <span>More</span>
+    </a>
+  </div>
+</template>
 <script>
   const shelf = document.querySelector('.shelf-stage');
   const records = Array.from(shelf.querySelectorAll('.record'));
@@ -531,7 +578,37 @@ body:has(.measurement-choice:not([hidden])) .page{min-height:0}
   const showsPanel = document.getElementById('shows-panel');
   document.querySelector('[data-panel="shows"]').addEventListener('click', () => showsPanel.showModal());
 
-  const listenLinks = document.querySelectorAll('[data-listen]');
+  const listenTemplate = document.getElementById('listen-options-template');
+  const listenMenus = [...document.querySelectorAll('.listen-menu')].map(panel => {
+    const trigger = document.querySelector('[aria-controls="' + panel.id + '"]');
+    panel.append(listenTemplate.content.cloneNode(true));
+    trigger.addEventListener('click', () => setListenMenu(trigger, panel, panel.hidden));
+    return {trigger, panel};
+  });
+  const listenLinks = document.querySelectorAll('a[data-listen]');
+
+  function setListenMenu(trigger, panel, open) {
+    panel.hidden = !open;
+    trigger.setAttribute('aria-expanded', String(open));
+  }
+
+  function closeListenMenus() {
+    for (const {trigger,panel} of listenMenus) setListenMenu(trigger, panel, false);
+  }
+
+  document.addEventListener('click', event => {
+    for (const {trigger,panel} of listenMenus) {
+      if (!panel.hidden && !trigger.contains(event.target) && !panel.contains(event.target)) setListenMenu(trigger, panel, false);
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || showsPanel.open) return;
+    const open = listenMenus.find(({panel}) => !panel.hidden);
+    if (!open) return;
+    setListenMenu(open.trigger, open.panel, false);
+    open.trigger.focus();
+    event.preventDefault();
+  });
   const shelfPanel = document.getElementById('single');
   const shelfStatus = document.getElementById('shelf-status');
   const releaseTitle = document.getElementById('release-title');
@@ -560,7 +637,11 @@ body:has(.measurement-choice:not([hidden])) .page{min-height:0}
       }
     });
     releaseTitle.textContent = active.dataset.title;
-    for (const link of listenLinks) link.href = active.dataset.listenUrl;
+    closeListenMenus();
+    for (const link of listenLinks) {
+      link.href = link.dataset.listen === 'spotify' && active.dataset.spotifyUrl
+        ? active.dataset.spotifyUrl : active.dataset.listenUrl;
+    }
     applyArtworkTheme();
     if (announce) {
       try { sessionStorage.setItem('sofsof-active-release', active.dataset.release); } catch {}
@@ -830,6 +911,7 @@ body:has(.measurement-choice:not([hidden])) .page{min-height:0}
 
   const nav = document.querySelector('.view-nav');
   function showCurrentView() {
+    closeListenMenus();
     resetMenuSymbols();
     const targetID = location.hash === '#everything' ? 'everything' : 'single';
     for (const section of document.querySelectorAll('main > section')) {
