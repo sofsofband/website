@@ -216,28 +216,43 @@ body:has(.measurement-choice:not([hidden])) .page{min-height:0}
   .measurement-choice{flex-wrap:wrap;padding-block-start:8px}
 }
 
-.listen-group{grid-column:2;display:flex;align-items:flex-start;justify-content:center;gap:10px}
-.listen-group .listen{flex:none;border:0;padding:0}
-.listen-group .listen-menu{order:-1;margin-block-start:2px}
+.listen-group,.menu-entry--music{
+  --option-width:clamp(41px,calc((50vw - 37px) / 3),51px);--option-gap:3px;
+  --option-icon:min(44px,calc(var(--option-width) - 5px));
+}
+.listen-group{grid-column:2;position:relative;width:48px;height:48px}
+.listen-group .listen{border:0;padding:0}
+.listen-group .listen:hover{transform:none}
+.listen-group .listen-menu{
+  right:calc(100% + var(--option-gap) + (var(--option-width) - var(--option-icon)) / 2);
+  top:calc((48px - var(--option-icon)) / 2);
+}
 .listen .listen-close,.listen[aria-expanded="true"] .listen-play{display:none}
 .listen[aria-expanded="true"] .listen-close{display:block}
-.listen-menu{--option-width:51px;--option-gap:3px}
+.listen-menu{position:absolute;z-index:1;opacity:0;visibility:hidden;pointer-events:none}
+.listen-menu[aria-hidden="false"]{opacity:1;visibility:visible;pointer-events:auto}
 .listen-options{display:flex;width:max-content;gap:var(--option-gap);align-items:flex-start}
 @media(prefers-reduced-motion:no-preference){
-  .listen-menu:not([hidden]) .listen-options{animation:listen-menu-slide-in 190ms cubic-bezier(.2,.75,.3,1)}
+  .listen-menu{
+    translate:14px 0;
+    transition:translate 340ms cubic-bezier(.22,.75,.25,1),opacity 280ms ease,visibility 0s 340ms;
+  }
+  .listen-menu[aria-hidden="false"]{
+    translate:0 0;
+    transition:translate 340ms cubic-bezier(.22,.75,.25,1),opacity 280ms ease,visibility 0s;
+  }
 }
-@keyframes listen-menu-slide-in{
-  from{opacity:0;translate:12px 0}
-  to{opacity:1;translate:0 0}
+@media(max-width:390px){
+  .listen-group .listen-option{font-size:9px}
 }
 
 .listen-option{
-  display:grid;justify-items:center;align-content:start;gap:3px;width:var(--option-width);
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;gap:3px;width:var(--option-width);
   color:var(--accent);text-decoration:none;white-space:nowrap;font:11px/1.2 Arial,sans-serif;letter-spacing:-.012em;
 }
 .listen-group .listen-option{color:var(--listen-color)}
 .listen-icon{
-  display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);
+  display:grid;place-items:center;width:var(--option-icon);height:var(--option-icon);border:1px solid var(--line);
   border-radius:50%;background:var(--paper);
 }
 .listen-icon svg{display:block;width:21px;height:21px}
@@ -245,10 +260,14 @@ body:has(.measurement-choice:not([hidden])) .page{min-height:0}
 .menu-music-toggle .music-sign::after{content:"+"}
 .menu-music-toggle[aria-expanded="true"] .music-sign::after{content:"−"}
 .music-sign{font-size:.34em;line-height:1;margin-block-start:.13em;min-width:.62em}
-.menu-entry--music .listen-menu{
-  order:-1;flex:0 0 calc((3 * var(--option-width) + 2 * var(--option-gap)) / var(--menu-scale));
+.menu-entry--music{position:relative}
+.menu-entry--music .listen-menu{left:0;top:calc(50% - var(--option-icon) / 2)}
+.menu-entry--music .listen-options{transform:scaleX(calc(1 / var(--menu-scale)));transform-origin:left center}
+.menu-entry--music:has(.menu-music-toggle[aria-expanded="true"]) .menu-dotfield{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+  .menu-entry--music .menu-dotfield{transition:visibility 0s 340ms}
+  .menu-entry--music:has(.menu-music-toggle[aria-expanded="true"]) .menu-dotfield{transition:none}
 }
-.menu-entry--music .listen-options{transform:translateY(8px) scaleX(calc(1 / var(--menu-scale)));transform-origin:left center}
 </style>
 </head>
 <body>
@@ -287,7 +306,7 @@ body:has(.measurement-choice:not([hidden])) .page{min-height:0}
             <svg class="listen-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4.8 20 12 8 19.2Z"/></svg>
             <svg class="listen-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
           </button>
-          <div class="listen-menu" id="single-listen-menu" hidden></div>
+          <div class="listen-menu" id="single-listen-menu" aria-hidden="true" inert></div>
         </div>
         <button type="button" class="shelf-arrow" hidden data-step="-1" aria-label="העטיפה הקודמת">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
@@ -300,7 +319,7 @@ body:has(.measurement-choice:not([hidden])) .page{min-height:0}
         <div class="menu-entry menu-entry--music">
           <span class="menu-dotfield" aria-hidden="true"></span>
           <button class="menu-row menu-music-toggle" type="button" aria-expanded="false" aria-controls="directory-listen-menu">מוזיקה<span class="music-sign" aria-hidden="true"></span></button>
-          <div class="listen-menu" id="directory-listen-menu" hidden></div>
+          <div class="listen-menu" id="directory-listen-menu" aria-hidden="true" inert></div>
         </div>
         <div class="menu-entry menu-entry--whatsapp">
           <span class="menu-dotfield" aria-hidden="true"></span>
@@ -590,13 +609,14 @@ body:has(.measurement-choice:not([hidden])) .page{min-height:0}
   const listenMenus = [...document.querySelectorAll('.listen-menu')].map(panel => {
     const trigger = document.querySelector('[aria-controls="' + panel.id + '"]');
     panel.append(listenTemplate.content.cloneNode(true));
-    trigger.addEventListener('click', () => setListenMenu(trigger, panel, panel.hidden));
+    trigger.addEventListener('click', () => setListenMenu(trigger, panel, panel.inert));
     return {trigger, panel};
   });
   const listenLinks = document.querySelectorAll('a[data-listen]');
 
   function setListenMenu(trigger, panel, open) {
-    panel.hidden = !open;
+    panel.inert = !open;
+    panel.setAttribute('aria-hidden', String(!open));
     trigger.setAttribute('aria-expanded', String(open));
   }
 
@@ -606,12 +626,12 @@ body:has(.measurement-choice:not([hidden])) .page{min-height:0}
 
   document.addEventListener('click', event => {
     for (const {trigger,panel} of listenMenus) {
-      if (!panel.hidden && !trigger.contains(event.target) && !panel.contains(event.target)) setListenMenu(trigger, panel, false);
+      if (!panel.inert && !trigger.contains(event.target) && !panel.contains(event.target)) setListenMenu(trigger, panel, false);
     }
   });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || showsPanel.open) return;
-    const open = listenMenus.find(({panel}) => !panel.hidden);
+    const open = listenMenus.find(({panel}) => !panel.inert);
     if (!open) return;
     setListenMenu(open.trigger, open.panel, false);
     open.trigger.focus();
