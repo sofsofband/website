@@ -242,15 +242,13 @@ body:has(.measurement-choice:not([hidden])) .page{min-height:0}
     transition:translate 340ms cubic-bezier(.22,.75,.25,1),opacity 280ms ease,visibility 0s;
   }
 }
-@media(max-width:600px){
-  .listen-group{--option-width:54px;--option-icon:48px}
-  /* Center the combined width of the three platform icons and the close button. */
-  .listen-group:has(.listen[aria-expanded="true"]){
-    transform:translateX(calc(1.5 * (var(--option-width) + var(--option-gap))));
-  }
-  .shelf-controls:has(.listen[aria-expanded="true"]) .shelf-arrow{visibility:hidden}
+/* Keep the entire listening row centered when the three links open. */
+.listen-group{--option-width:54px;--option-icon:48px}
+.listen-group:has(.listen[aria-expanded="true"]){
+  transform:translateX(calc(1.5 * (var(--option-width) + var(--option-gap))));
 }
-@media(max-width:600px) and (prefers-reduced-motion:no-preference){
+.shelf-controls:has(.listen[aria-expanded="true"]) .shelf-arrow{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
   .listen-group{transition:transform 340ms cubic-bezier(.22,.75,.25,1)}
   .shelf-arrow{transition:visibility 0s 340ms}
   .shelf-controls:has(.listen[aria-expanded="true"]) .shelf-arrow{transition:none}
