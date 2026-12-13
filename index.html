@@ -301,7 +301,7 @@ body:has(.measurement-choice:not([hidden])) .page{min-height:0}
       <div class="carousel-viewport">
       <div class="shelf-stage" aria-label="מדף תקליטים">
           <!-- To add a release, duplicate a record with a unique data-release, a title, cover and data-listen-url. The arrows and swipe activate automatically. -->
-          <figure class="record" data-current="true" data-release="shanim" data-spotify-url="https://accounts.spotify.com/authorize?response_type=code&amp;client_id=5a14783d79444ee9babd9176b256979e&amp;scope=user-follow-modify+user-library-modify+playlist-modify-public+playlist-modify-private+user-read-email+user-read-private+user-read-recently-played&amp;redirect_uri=https%3A%2F%2Flnk.to%2F~%2Fprerelease%2Fspotify&amp;state=bFVybD1wcm9tZWUubG5rLnRvJTJGc2hhbmltbWVidXpiYXpvdCZzSWQ9ZjBlYjk2NTUtYjFkZS00OWE2LWI4OGQtN2ZlNGFlMTFhYTU1JnRJZD01N2ExNjdlYy1lMDI3LTQwYTQtYjNlYS1jMmYzZTA5NDBlMGYmdT1odHRwcyUzQSUyRiUyRnByb21lZS5sbmsudG8lMkZTaGFuaW1tZWJ1emJhem90JnZ0PWY0ZGRhN2YyM2Y1NGQ4MzE1ZDcxZjE3MjcwYjUxMTI0JnZ1PTZiMGM2Y2ExMGUzYzM2LjA2ODE2NDAxJnJmPWRpcmVjdA==" data-listen-url="https://promee.lnk.to/Shanimmebuzbazot" data-title="שנים מבוזבזות">
+          <figure class="record" data-current="true" data-release="shanim" data-spotify-url="https://open.spotify.com/track/1V2qYgOyJ6BjABBjaP0szV?si=PkfNdG8fTaecLCXiyPcsvw&amp;utm_source=copy-link" data-apple-url="https://music.apple.com/il/album/%D7%A9%D7%A0%D7%99%D7%9D-%D7%9E%D7%91%D7%95%D7%96%D7%91%D7%96%D7%95%D7%AA/6841651025?i=6841651041" data-listen-url="https://promee.lnk.to/Shanimmebuzbazot" data-title="שנים מבוזבזות">
             <div class="sleeve"><img class="record-art" src="./assets/ec5a479edceea91a.webp" alt="עטיפת ״שנים מבוזבזות״" draggable="false" fetchpriority="high"></div>
             <button type="button" class="record-select" aria-label="הצגת ״שנים מבוזבזות״" hidden></button>
           </figure>
@@ -313,7 +313,7 @@ body:has(.measurement-choice:not([hidden])) .page{min-height:0}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
         </button>
         <div class="listen-group">
-          <button class="listen" type="button" aria-expanded="false" aria-controls="single-listen-menu" aria-label="תפריט האזנה ופרי־סייב">
+          <button class="listen" type="button" aria-expanded="false" aria-controls="single-listen-menu" aria-label="תפריט האזנה">
             <svg class="listen-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4.8 20 12 8 19.2Z"/></svg>
             <svg class="listen-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
           </button>
@@ -677,9 +677,9 @@ body:has(.measurement-choice:not([hidden])) .page{min-height:0}
     });
     releaseTitle.textContent = active.dataset.title;
     closeListenMenus();
+    const platformUrls = {spotify: active.dataset.spotifyUrl, apple: active.dataset.appleUrl};
     for (const link of listenLinks) {
-      link.href = link.dataset.listen === 'spotify' && active.dataset.spotifyUrl
-        ? active.dataset.spotifyUrl : active.dataset.listenUrl;
+      link.href = platformUrls[link.dataset.listen] || active.dataset.listenUrl;
     }
     applyArtworkTheme();
     if (announce) {
